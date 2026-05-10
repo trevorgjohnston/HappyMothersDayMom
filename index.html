@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day, Mom · For Sue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Allison&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ----- Color palette: soft, beachy, elegant ----- */
+  :root {
+    --sand:        #EFE3D0;
+    --sand-light:  #F8F1E5;
+    --warm-white:  #FBF7F0;
+    --sea-glass:   #B6CFD0;
+    --sea-deep:    #6E91A0;
+    --navy:        #34556A;
+    --coral:       #E5A593;
+    --coral-deep:  #C97D60;
+    --sage:        #A8B89E;
+    --gold:        #B89968;
+    --ink:         #2A3640;
+    --ink-soft:    #56656F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--warm-white);
+    min-height: 100vh;
+    line-height: 1.7;
+    font-weight: 300;
+    font-size: 17px;
+  }
+
+  /* ----- Soft watercolor sea background ----- */
+  .bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(182,207,208,.55), transparent 45%),
+      radial-gradient(circle at 88% 22%, rgba(229,165,147,.32), transparent 50%),
+      radial-gradient(circle at 78% 82%, rgba(168,184,158,.45), transparent 55%),
+      radial-gradient(circle at 18% 88%, rgba(184,153,104,.28), transparent 50%),
+      linear-gradient(180deg, #FBF7F0 0%, #F4EAD9 60%, #E8D8C0 100%);
+    background-size: 220% 220%;
+    animation: tideShift 30s ease-in-out infinite alternate;
+  }
+  @keyframes tideShift {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 100% 80%; }
+  }
+
+  /* Soft floating elements — gentle, no confetti */
+  .drift {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .drift svg {
+    position: absolute;
+    opacity: .18;
+    animation: driftUp linear infinite;
+  }
+  @keyframes driftUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: .25; }
+    100% { transform: translateY(-15vh) rotate(45deg); opacity: 0; }
+  }
+
+  /* ----- Typography ----- */
+  .display {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-weight: 400;
+  }
+  .script {
+    font-family: 'Allison', cursive;
+    font-weight: 400;
+  }
+
+  /* ----- Hero ----- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--sea-deep);
+    margin-bottom: 32px;
+    animation: fadeUp 1s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-divider {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--sea-deep);
+  }
+  .hero-divider::before,
+  .hero-divider::after {
+    content: "";
+    width: 50px;
+    height: 1px;
+    background: currentColor;
+    opacity: .5;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(72px, 14vw, 220px);
+    line-height: 1;
+    color: var(--navy);
+    letter-spacing: 2px;
+    margin: 18px 0 6px;
+    animation: fadeUp 1.2s ease .2s both;
+  }
+  .hero .for {
+    font-family: 'Allison', cursive;
+    font-size: clamp(40px, 6vw, 76px);
+    color: var(--coral-deep);
+    line-height: 1;
+    margin-bottom: 22px;
+    animation: fadeUp 1.2s ease .4s both;
+  }
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+    max-width: 560px;
+    animation: fadeUp 1.2s ease .6s both;
+  }
+  .hero p.tag {
+    max-width: 540px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin-bottom: 50px;
+    animation: fadeUp 1.2s ease .8s both;
+  }
+
+  .scroll-cue {
+    margin-top: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--sea-deep);
+    letter-spacing: 2px;
+    animation: bobDown 3s ease-in-out infinite;
+  }
+  @keyframes bobDown {
+    0%, 100% { transform: translateY(0); opacity: .8; }
+    50%      { transform: translateY(8px); opacity: 1; }
+  }
+  .scroll-cue::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: var(--sea-deep);
+    margin: 14px auto 0;
+    opacity: .5;
+  }
+
+  /* ----- Sections ----- */
+  section.block {
+    padding: 110px 24px;
+    position: relative;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .narrow {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    margin-bottom: 14px;
+  }
+  .section-eyebrow::before,
+  .section-eyebrow::after {
+    content: "—";
+    margin: 0 14px;
+    color: var(--sea-deep);
+    opacity: .6;
+  }
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5.5vw, 60px);
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.15;
+    letter-spacing: 1px;
+  }
+  .section-title em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .section-title .ampersand {
+    font-family: 'Allison', cursive;
+    color: var(--coral-deep);
+    font-style: normal;
+    padding: 0 6px;
+    font-size: 1.4em;
+    line-height: 0;
+    vertical-align: -.05em;
+  }
+  .section-sub {
+    text-align: center;
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto 60px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 400;
+  }
+
+  /* ----- Grandkid quote cards ----- */
+  .kids-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+  }
+  .kid-card {
+    background: var(--warm-white);
+    border-radius: 4px;
+    padding: 40px 32px 36px;
+    box-shadow:
+      0 2px 6px rgba(52,85,106,.05),
+      0 18px 40px rgba(52,85,106,.08);
+    position: relative;
+    transition: transform .5s ease, box-shadow .5s ease;
+    border-top: 1px solid rgba(52,85,106,.08);
+    text-align: center;
+  }
+  .kid-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 4px 8px rgba(52,85,106,.06),
+      0 28px 60px rgba(52,85,106,.12);
+  }
+  .kid-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 64px;
+    color: var(--sea-deep);
+    line-height: 1;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .kid-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .kid-card .kid-sub {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    margin-bottom: 22px;
+    font-weight: 500;
+  }
+  .kid-card .kid-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .kid-card .kid-quote::before { content: "“"; }
+  .kid-card .kid-quote::after { content: "”"; }
+  .kid-card .gloss {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Decorative wave divider */
+  .wave-divider {
+    text-align: center;
+    margin: 0 auto 60px;
+    color: var(--sea-deep);
+    opacity: .55;
+  }
+  .wave-divider svg { display: inline-block; }
+
+  /* ----- Letter blocks (from Trevor / Leah) ----- */
+  .letter {
+    background: var(--warm-white);
+    padding: 64px clamp(28px, 6vw, 80px);
+    border-radius: 6px;
+    box-shadow:
+      0 2px 6px rgba(52,85,106,.06),
+      0 30px 60px rgba(52,85,106,.10);
+    position: relative;
+    border-top: 4px solid var(--sea-glass);
+  }
+  .letter.from-leah { border-top-color: var(--coral); }
+  .letter::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 4px;
+    background: inherit;
+  }
+  .letter h3 {
+    font-family: 'Allison', cursive;
+    font-size: clamp(48px, 5.5vw, 70px);
+    color: var(--coral-deep);
+    line-height: 1;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .letter h3 .small {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .35em;
+    color: var(--ink-soft);
+    display: block;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .letter p {
+    font-size: 17.5px;
+    color: var(--ink);
+    margin-bottom: 18px;
+    line-height: 1.8;
+  }
+  .letter p.intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 32px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .letter ul.list {
+    list-style: none;
+    margin: 18px 0 26px;
+    padding: 0;
+  }
+  .letter ul.list li {
+    position: relative;
+    padding: 10px 0 10px 36px;
+    font-size: 17px;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(52,85,106,.08);
+    line-height: 1.55;
+  }
+  .letter ul.list li:last-child { border-bottom: none; }
+  .letter ul.list li::before {
+    content: "✦";
+    position: absolute;
+    left: 8px; top: 9px;
+    color: var(--coral-deep);
+    font-size: 12px;
+  }
+
+  .signoff {
+    text-align: right;
+    margin-top: 28px;
+  }
+  .signoff .name {
+    font-family: 'Allison', cursive;
+    font-size: 56px;
+    color: var(--navy);
+    line-height: 1;
+    margin-top: 8px;
+  }
+  .signoff .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+  }
+
+  /* ----- Memory cards ----- */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+  }
+  .memory {
+    background: var(--warm-white);
+    border-radius: 4px;
+    padding: 36px 30px;
+    border-left: 3px solid var(--sea-glass);
+    box-shadow: 0 14px 36px rgba(52,85,106,.07);
+    transition: transform .4s ease, border-color .4s ease;
+    position: relative;
+  }
+  .memory:nth-child(2n) { border-left-color: var(--coral); }
+  .memory:nth-child(3n) { border-left-color: var(--sage); }
+  .memory:nth-child(4n) { border-left-color: var(--gold); }
+  .memory:hover {
+    transform: translateY(-4px);
+  }
+  .memory .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--coral-deep);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .memory h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .memory p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* ----- Photo gallery ----- */
+  .gallery {
+    columns: 3 280px;
+    column-gap: 22px;
+  }
+  .gallery .tile {
+    break-inside: avoid;
+    margin-bottom: 22px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 2px 5px rgba(52,85,106,.08),
+      0 14px 32px rgba(52,85,106,.10);
+    cursor: pointer;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+    aspect-ratio: var(--ar, 3/4);
+    background: var(--placeholder);
+  }
+  .gallery .tile:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 4px 8px rgba(52,85,106,.10),
+      0 22px 50px rgba(52,85,106,.18);
+  }
+  .gallery .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 2;
+    transition: transform 1s ease;
+  }
+  .gallery .tile:hover img { transform: scale(1.04); }
+  .gallery .tile .ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--warm-white);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    text-align: center;
+    padding: 18px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.3);
+    background: var(--placeholder);
+    z-index: 1;
+  }
+  .gallery .tile .cap {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 26px 18px 14px;
+    background: linear-gradient(to top, rgba(34,52,64,.85), transparent);
+    color: var(--warm-white);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  .gallery .tile:hover .cap { opacity: 1; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 30, 40, .92);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 30px;
+    cursor: zoom-out;
+  }
+  .lightbox.active { display: flex; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+  .lightbox .close {
+    position: absolute;
+    top: 24px; right: 28px;
+    background: var(--warm-white);
+    color: var(--ink);
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+    font-family: serif;
+  }
+
+  /* ----- Music section ----- */
+  .music-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sea-deep) 100%);
+    border-radius: 6px;
+    padding: 70px 48px;
+    text-align: center;
+    color: var(--warm-white);
+    box-shadow: 0 30px 70px rgba(52,85,106,.30);
+    position: relative;
+    overflow: hidden;
+  }
+  .music-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(229,165,147,.25), transparent 40%),
+      radial-gradient(circle at 75% 70%, rgba(184,153,104,.22), transparent 40%);
+    pointer-events: none;
+  }
+  .music-card > * { position: relative; z-index: 1; }
+  .music-card .icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 80px;
+    line-height: 1;
+    margin-bottom: 14px;
+    color: var(--coral);
+    opacity: .85;
+  }
+  .music-card .label {
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 12px;
+  }
+  .music-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 44px;
+    margin-bottom: 18px;
+    line-height: 1.2;
+  }
+  .music-card p {
+    font-size: 17px;
+    opacity: .88;
+    margin-bottom: 36px;
+    max-width: 540px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 36px;
+    background: var(--warm-white);
+    color: var(--navy);
+    border: none;
+    border-radius: 999px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(0,0,0,.18);
+    transition: transform .3s ease, box-shadow .3s ease;
+    cursor: pointer;
+  }
+  .play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 50px rgba(0,0,0,.28);
+  }
+  .play-btn svg { width: 16px; height: 16px; }
+
+  /* ----- Closing ----- */
+  .closing {
+    text-align: center;
+    padding: 80px 24px;
+    color: var(--ink-soft);
+  }
+  .closing .heart {
+    font-family: 'Allison', cursive;
+    font-size: 60px;
+    color: var(--coral-deep);
+    margin-bottom: 12px;
+  }
+  .closing p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 700px) {
+    section.block { padding: 70px 18px; }
+    .gallery { columns: 2 160px; column-gap: 12px; }
+    .gallery .tile { margin-bottom: 12px; }
+    .letter { padding: 40px 24px; }
+    .scroll-cue::after { height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-stage"></div>
+<div class="drift" id="drift"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="eyebrow"><span class="hero-divider">Happy Mother's Day · 2026</span></div>
+  <h1 class="display">Sue</h1>
+  <div class="for">for our Nana, with love</div>
+  <h2 class="display">An ocean of gratitude, in just one page —<br>from Trevor &amp; Leah, with all four grandkids cheering.</h2>
+  <p class="tag">Pour something cold. Sit somewhere soft. Scroll slowly. We have a few things to say.</p>
+  <div class="scroll-cue">scroll, with us</div>
+</section>
+
+<!-- ===== GRANDKIDS QUOTES ===== -->
+<section class="block">
+  <div class="container">
+    <div class="section-eyebrow reveal">from the grandkids</div>
+    <h2 class="section-title reveal">What makes Nana, <em>Nana</em>?</h2>
+    <p class="section-sub reveal">We asked. They answered. Unedited, unfiltered, and impossibly sweet.</p>
+
+    <div class="kids-grid">
+      <div class="kid-card reveal">
+        <div class="kid-letter">C</div>
+        <h3>Cade</h3>
+        <div class="kid-sub">our firstborn</div>
+        <div class="kid-quote">She says <em>"bunches and bunches."</em></div>
+        <p class="gloss">Cade's recap of every Nana phone call ever. Loves you bunches and bunches, kiddo.</p>
+      </div>
+
+      <div class="kid-card reveal">
+        <div class="kid-letter">T</div>
+        <h3>Tessa</h3>
+        <div class="kid-sub">our dreamer</div>
+        <div class="kid-quote">She does our nails together. She always brings us books. She takes us to Singer Island.</div>
+        <p class="gloss">Tessa's three favorite Nana things, in one breath. Painted nails, a stack of books, salt air. The trifecta.</p>
+      </div>
+
+      <div class="kid-card reveal">
+        <div class="kid-letter">S</div>
+        <h3>Susanna</h3>
+        <div class="kid-sub">named for you</div>
+        <div class="kid-quote">We share our name. She's <em>Sue-Nana</em>, and I'm <em>Su-sanna</em>.</div>
+        <p class="gloss">She figured this out herself and has not stopped beaming about it. Two Sues, in one family.</p>
+      </div>
+
+      <div class="kid-card reveal">
+        <div class="kid-letter">A</div>
+        <h3>Asa</h3>
+        <div class="kid-sub">our littlest</div>
+        <div class="kid-quote">She reads me <em>lots</em> of books.</div>
+        <p class="gloss">From Asa, who currently considers a really good board book the highest form of human achievement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LETTER FROM TREVOR ===== -->
+<section class="block">
+  <div class="narrow">
+    <div class="wave-divider reveal">
+      <svg width="80" height="14" viewBox="0 0 80 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 7 Q 12 1, 22 7 T 42 7 T 62 7 T 78 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="section-eyebrow reveal">from your son</div>
+    <h2 class="section-title reveal">A letter, <em>Mom</em>.</h2>
+
+    <div class="letter reveal" style="margin-top: 50px;">
+      <h3>Hi, Mom —<span class="small">From Trevor</span></h3>
+
+      <p class="intro">If I had to describe you in a single sentence, it would be this: you are the reason I know how to love anything well.</p>
+
+      <p>You are the most hospitable person I know. There has never been a doorway in your house that didn't feel like a welcome. Friends, neighbors, in-laws, strangers, kids and grandkids — they all walk in the same way: like they belong. That is a hard, holy art, and you've made it look effortless my entire life.</p>
+
+      <p>The hardest thing about a four-hour drive between Tampa and Royal Palm Beach is the simplest one: <em>we never get enough time</em>. Every visit is a little too short. Every phone call ends a little too soon. I mention it here because I want you to know — that ache is its own kind of love letter.</p>
+
+      <p>A few things, while I have your attention:</p>
+
+      <ul class="list">
+        <li>You were the fundamental person who taught me kindness and gentleness as values worth keeping. Not slogans. Not performance. Actual values, lived out loud.</li>
+        <li>You have always believed in me. Even when I didn't believe in myself. Especially then.</li>
+        <li>Your decisions shaped my life: you took me to church, you enrolled me in TaeKwonDo, you modeled — every single day — what it looks like for a husband and a wife to love each other well. I am still drawing from that well.</li>
+        <li>And you are, by any measure, the best mother-in-law a man could ask his wife to inherit. (Wait until you read what Leah has to say below. I had to stop her at one page.)</li>
+      </ul>
+
+      <p>I love you so much. Happy Mother's Day.</p>
+
+      <div class="signoff">
+        <div class="label">Your son,</div>
+        <div class="name">Trevor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEMORIES ===== -->
+<section class="block">
+  <div class="container">
+    <div class="section-eyebrow reveal">moments I keep</div>
+    <h2 class="section-title reveal">A handful of memories <em>I carry around.</em></h2>
+    <p class="section-sub reveal">The kind that don't fade. The kind that, when I close my eyes, are still warm.</p>
+
+    <div class="memory-grid">
+      <div class="memory reveal">
+        <div class="num">No. 01</div>
+        <h4>Rainy afternoons, sweatpants, popcorn, and a TV.</h4>
+        <p>School was out. The weather was bad. The couch was right. Some of my favorite hours of being a kid were the ones where nothing in particular happened — and you were there for all of them.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">No. 02</div>
+        <h4>Watching <em>Lois &amp; Clark</em> together.</h4>
+        <p>Ours. Standing appointment. Don't think I've ever told you how much that meant — having a show that was a "you and me" thing. Still feels like Sunday evening when I see Dean Cain.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">No. 03</div>
+        <h4>Movies, while everyone else golfed.</h4>
+        <p>You and me at the theater while Dad, Grandpa, Nana, and Graham chased a little white ball. Looking back, I'm not sure who got the better deal — but I know which one I remember.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">No. 04</div>
+        <h4>Lullabies. Snuggled in.</h4>
+        <p>Of all the small, ordinary acts of motherhood, this is the one that built me. Your voice, low and soft, a whole childhood of safety. I sing them to my own kids now. Of course I do.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">No. 05</div>
+        <h4>Walking you to your seat on my wedding day.</h4>
+        <p>It was meant to be a surprise — but the second I appeared at your side, you knew. I'll never forget the way you looked at me. The whole aisle was ours, all the way down.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">No. 06</div>
+        <h4>Telling you we named her after you.</h4>
+        <p>Susanna. <em>Su-sanna.</em> Sue-Nana. Of every gift I've ever given you, this might be the one I'm proudest of — and the one she'll grow up cherishing most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LETTER FROM LEAH ===== -->
+<section class="block">
+  <div class="narrow">
+    <div class="wave-divider reveal">
+      <svg width="80" height="14" viewBox="0 0 80 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 7 Q 12 1, 22 7 T 42 7 T 62 7 T 78 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="section-eyebrow reveal">from your daughter-in-law</div>
+    <h2 class="section-title reveal">A note, <em>Sue.</em></h2>
+
+    <div class="letter from-leah reveal" style="margin-top: 50px;">
+      <h3>Dear Sue,<span class="small">With all my love · From Leah</span></h3>
+
+      <p class="intro">I won the mother-in-law lottery the day I married your son.</p>
+
+      <p>From the very beginning, you welcomed me — fully, warmly, without a single test. You folded me into the family the way you fold everyone in: with hospitality so natural you don't even seem to notice you're doing it. That kind of welcome changes a person. It certainly changed me.</p>
+
+      <p>I miss you. I love you. I treasure our relationship. There is nothing performative about that — it's just true. Four hours of Florida between Royal Palm Beach and Tampa is not nothing, and the highlight of every trip up your way is the moment we walk through your door and you wrap us up.</p>
+
+      <p>Thank you for raising the man I get to share my life with. Thank you for showing me, by example, what it looks like to make a home that feels like home. Thank you for being a Nana our four kids absolutely <em>adore.</em></p>
+
+      <p>You are loved here. So, so deeply.</p>
+
+      <div class="signoff">
+        <div class="label">All my love,</div>
+        <div class="name">Leah</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHOTO GALLERY ===== -->
+<section class="block">
+  <div class="container">
+    <div class="section-eyebrow reveal">a gallery of you</div>
+    <h2 class="section-title reveal">Frames from <em>your favorite people.</em></h2>
+    <p class="section-sub reveal">Tap any photo to see it bigger. Each one is a small, specific kind of joy.</p>
+
+    <div class="gallery" id="gallery">
+      <!-- Tiles generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== MUSIC ===== -->
+<section class="block">
+  <div class="narrow">
+    <div class="music-card reveal">
+      <div class="icon">♪</div>
+      <div class="label">A song · just for you</div>
+      <h3>"Press play, Mom."</h3>
+      <p>I made this with you in mind — every word, every note. Sit somewhere quiet, let it play, and know that every line is meant for you.</p>
+      <a class="play-btn" href="https://suno.com/song/6e2807a7-b139-41f4-a19d-d35872c1b9fa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Play Sue's Song
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<div class="closing">
+  <div class="heart reveal">with all our love</div>
+  <p class="reveal">Trevor &amp; Leah · Cade · Tessa · Susanna · Asa</p>
+  <p class="reveal" style="font-size:14px; color:var(--ink-soft); font-style:normal; font-family:'Outfit',sans-serif; letter-spacing:2px; margin-top:14px;">Mother's Day · 2026</p>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+  /* ----- Drifting leaves / soft particles ----- */
+  const driftBox = document.getElementById('drift');
+  const SHAPES = [
+    // tiny leaf
+    '<svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><path d="M11 2 C 4 7, 4 16, 11 20 C 18 16, 18 7, 11 2 Z M 11 6 L 11 19" stroke="#6E91A0" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>',
+    // little wave
+    '<svg width="34" height="14" viewBox="0 0 34 14" xmlns="http://www.w3.org/2000/svg"><path d="M2 7 Q 7 1, 12 7 T 22 7 T 32 7" stroke="#A8B89E" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>',
+    // dot
+    '<svg width="10" height="10" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><circle cx="5" cy="5" r="3" fill="#E5A593"/></svg>',
+    // soft star/petal
+    '<svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="9" r="4.5" fill="#B89968" opacity=".6"/></svg>'
+  ];
+  const PIECES = 16;
+  for (let i = 0; i < PIECES; i++) {
+    const wrap = document.createElement('div');
+    wrap.style.position = 'absolute';
+    wrap.style.left = (Math.random() * 100) + 'vw';
+    const shape = SHAPES[i % SHAPES.length];
+    wrap.innerHTML = shape;
+    const svg = wrap.querySelector('svg');
+    svg.style.left = '0';
+    const dur = 24 + Math.random() * 20;
+    svg.style.animationDuration = dur + 's';
+    svg.style.animationDelay = (-Math.random() * dur) + 's';
+    driftBox.appendChild(wrap);
+    // wrap also positions the svg's drift
+    svg.style.position = 'absolute';
+    svg.style.left = '0';
+    svg.style.bottom = '0';
+  }
+
+  /* ----- Photo gallery ----- */
+  // Captions and gradient placeholders, in display order. The gallery uses
+  // the actual filenames you'll drop into the photos/ folder.
+  const photos = [
+    { f: 'IMG_0903.jpg', cap: 'Nana, Pop-Pop, and the whole crew dressed up' },
+    { f: 'IMG_5722.jpg', cap: 'Hospital day — fresh tiny one, fresh grandparents' },
+    { f: 'IMG_0892.jpg', cap: 'Three generations of Johnston women' },
+    { f: 'IMG_0882.jpg', cap: 'A great big green hug' },
+    { f: 'IMG_8832.jpg', cap: 'Susanna squeeze' },
+    { f: 'IMG_3933.JPG', cap: '"Little Red Hen," for the hundredth time' },
+    { f: 'IMG_5461.jpg', cap: 'Three pairs of eyes on one good book' },
+    { f: 'IMG_5496.jpeg', cap: 'Bedtime numbers, with the two littlest' },
+    { f: 'IMG_7860.jpg', cap: 'Cade, Nana, and a quiet evening' },
+    { f: 'IMG_8827.jpg', cap: 'Tie-dye day' },
+    { f: 'IMG_2941.JPG', cap: 'Superman approves of his Nana' },
+    { f: 'IMG_3238.jpg', cap: 'Checkers champion-in-training' },
+    { f: 'IMG_1667.jpg', cap: 'Drawing flowers around the table' },
+    { f: 'IMG_2995.jpg', cap: 'Kitchen helpers in action' },
+    { f: 'IMG_3954.jpg', cap: 'Nail-painting on the lanai' },
+    { f: 'IMG_9387.jpg', cap: 'Glue, glitter, grandma magic' },
+    { f: 'IMG_9388.jpg', cap: 'Crafternoons — round two' },
+    { f: 'IMG_4008.jpeg', cap: 'Recital flowers, after the bow' },
+    { f: 'IMG_9472.jpg', cap: 'Christmas, by the piano' },
+    { f: 'IMG_9382.jpg', cap: 'You, Pop-Pop, and the wild streamers' },
+    { f: 'IMG_0941.jpg', cap: 'Tiny one in your lap' },
+    { f: 'IMG_1776.jpg', cap: 'A sleeping newborn snuggle' },
+    { f: 'IMG_3130.jpg', cap: 'Newest redhead, just minutes in' },
+    { f: 'IMG_8918.jpg', cap: 'Pooh-bear cuddles' },
+    { f: 'IMG_5781.jpg', cap: 'A little kiss for a little face' },
+    { f: 'IMG_7608.jpg', cap: 'Conversations with your tiniest fan' }
+  ];
+
+  // Soft beachy gradient palette for placeholders
+  const gradients = [
+    'linear-gradient(135deg,#A8C5D5,#E5A593)',
+    'linear-gradient(135deg,#6E91A0,#A8B89E)',
+    'linear-gradient(135deg,#E5A593,#B89968)',
+    'linear-gradient(135deg,#A8B89E,#EFE3D0)',
+    'linear-gradient(135deg,#34556A,#6E91A0)',
+    'linear-gradient(135deg,#EFE3D0,#E5A593)'
+  ];
+
+  const galleryEl = document.getElementById('gallery');
+  const ars = ['3/4','4/5','1/1','3/4','4/5','5/4'];
+  photos.forEach((p, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.style.setProperty('--placeholder', gradients[i % gradients.length]);
+    tile.style.setProperty('--ar', ars[i % ars.length]);
+
+    const ph = document.createElement('div');
+    ph.className = 'ph';
+    ph.textContent = p.cap;
+
+    const img = document.createElement('img');
+    img.src = 'photos/' + p.f;
+    img.alt = p.cap;
+    img.loading = 'lazy';
+    img.onerror = () => { img.style.display = 'none'; };
+    img.onload  = () => { ph.style.display = 'none'; };
+
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.textContent = p.cap;
+
+    tile.appendChild(ph);
+    tile.appendChild(img);
+    tile.appendChild(cap);
+    tile.addEventListener('click', () => openLightbox(img.src, img.complete && img.naturalWidth > 0));
+    galleryEl.appendChild(tile);
+  });
+
+  /* ----- Lightbox ----- */
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbClose = document.getElementById('lbClose');
+  function openLightbox(src, hasImage) {
+    if (!hasImage) return;
+    lbImg.src = src;
+    lb.classList.add('active');
+  }
+  function closeLightbox() {
+    lb.classList.remove('active');
+    lbImg.src = '';
+  }
+  lb.addEventListener('click', closeLightbox);
+  lbClose.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ----- Reveal on scroll ----- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

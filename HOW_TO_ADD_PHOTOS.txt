@@ -1,0 +1,20 @@
+Same drill as Leah's site, with the photos for Sue.
+
+1. Drop your photos into the photos/ folder next to index.html.
+2. Name them photo1.jpg through photo29.jpg (in the order you want them
+   to appear in the gallery), or rename whichever you prefer.
+3. To swap or rename: open index.html, find the line `const photos = [`,
+   and edit the filenames + captions to match.
+
+Until photos are added, the gallery shows soft beachy gradient placeholders
+with each caption — so the site still feels finished while you're getting
+the photos lined up.
+
+Style direction: beachy, soft, elegant. Sand, sea-glass blue, gentle coral,
+sage seagrass, warm white. Cormorant Garamond for elegance, Allison for the
+hand-script touches.
+
+Suno song link is wired into the big "Play Sue's Song" button.
+
+Ready to push to https://github.com/trevorgjohnston/HappyMothersDayMom
+when you are.
